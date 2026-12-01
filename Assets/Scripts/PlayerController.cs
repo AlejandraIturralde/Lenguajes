@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
     public float jumpForce = 7f;
     public Transform groundCheck;
     public LayerMask groundLayer;
+    public AudioSource audioSource;
+    public AudioClip jumpSound;
     private Rigidbody2D rb;
     private Animator animator;
     private float moveInput;
@@ -20,6 +22,12 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+        }
         rb.constraints |= RigidbodyConstraints2D.FreezeRotation;
     }
 
@@ -39,6 +47,7 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
+            if (jumpSound != null) audioSource.PlayOneShot(jumpSound);
         }
         jumpRequested = false;
         rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
