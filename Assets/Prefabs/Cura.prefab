@@ -153,4 +153,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoVida
   cambioVida: 1
+  sonidoVida: {fileID: 8300000, guid: f71a87df0385f8d4fb839e294d8862b8, type: 3}
   desaparecerAlUsar: 1

@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
     public TMP_Text scoreText;
     private int score = 0;
+    public AudioSource musicaFondo;
+    public GameObject contenedorVidas;
 
     void Awake()
     {
@@ -31,6 +33,14 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        if (musicaFondo != null)
+        {
+            musicaFondo.Stop();
+        }
+        if (contenedorVidas != null)
+        {
+            contenedorVidas.SetActive(false);
+        }
         Time.timeScale = 0f;
 
         if (gameOverPanel != null)
@@ -43,5 +53,15 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void SalirJuego()
+    {
+        Time.timeScale = 1f;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }

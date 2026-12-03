@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6934423140307641619}
   - component: {fileID: 8230495429906125524}
   - component: {fileID: 653877584523413438}
+  - component: {fileID: 875640778608864571}
   m_Layer: 0
   m_Name: tile_0012_0
   m_TagString: sabiduria
@@ -27,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 3948687050391134064}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -4.61, y: -1.76, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -139,3 +140,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.18, y: 0.18}
   m_EdgeRadius: 0
+--- !u!114 &875640778608864571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3948687050391134064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f032db5386e6f294cbd7fbeb8345fbbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Collectible
+  points: 10
+  collectSound: {fileID: 8300000, guid: 5f27303ec0ae68e46af833cec8b50f56, type: 3}

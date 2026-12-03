@@ -6,6 +6,7 @@ public class ObjetoVida : MonoBehaviour
 {
     [Tooltip("Positivo para curar; negativo para hacer daño.")]
     public int cambioVida = 1;
+    public AudioClip sonidoVida;
     public bool desaparecerAlUsar = true;
     private bool usado;
     private Collider2D zona;
@@ -40,6 +41,10 @@ public class ObjetoVida : MonoBehaviour
 
         VidaJuego jugador = other.GetComponentInParent<VidaJuego>();
         if (jugador == null || !jugador.CambiarVida(cambioVida)) return;
+        if (sonidoVida != null)
+        {
+            AudioSource.PlayClipAtPoint(sonidoVida, transform.position);
+        }
 
         if (desaparecerAlUsar)
         {
